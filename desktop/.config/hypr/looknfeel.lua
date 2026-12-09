@@ -13,6 +13,13 @@
 --   },
 -- })
 
+-- Smaller top gap: with a transparent bar, the default 10px under it looks like wasted space.
+hl.config({
+	general = {
+		gaps_out = { top = 0, right = 10, bottom = 10, left = 10 },
+	},
+})
+
 -- https://wiki.hypr.land/Configuring/Basics/Variables/#decoration
 hl.config({
 	decoration = {
