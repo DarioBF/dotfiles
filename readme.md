@@ -21,4 +21,15 @@ There are some things I need to clarify:
   cp ~/.dariobf/omarchy/shell.json ~/.config/omarchy/shell.json
   ```
 
+- `firefox/` puts the Firefox UI (tabs, address bar, menus) in Omarchy's monospace font; web pages keep their own fonts. It isn't a Stow package because the profile folder has a random name, so link it into the profile, then restart Firefox:
+
+  ```bash
+  profile=$(ls -d ~/.config/mozilla/firefox/*.default-release)
+  mkdir -p "$profile/chrome"
+  ln -s ~/.dariobf/firefox/user.js "$profile/user.js"
+  ln -s ~/.dariobf/firefox/chrome/userChrome.css "$profile/chrome/userChrome.css"
+  ```
+
+- `wallpapers/animated/` holds the animated wallpaper and how to restore or regenerate it; see its README.
+
 Feel free to use it in your setup or ask me anything.

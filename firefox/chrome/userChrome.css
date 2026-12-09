@@ -1,0 +1,5 @@
+/* Firefox UI (tabs, address bar, menus) in Omarchy's monospace font, to match the bar.
+   Web pages are untouched: this file only styles the browser chrome. */
+* {
+  font-family: "JetBrainsMono Nerd Font", monospace !important;
+}
