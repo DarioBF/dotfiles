@@ -1,5 +1,8 @@
 [Unit]
 Description=Copy Omarchy's shell.json into ~/.dariobf
+# Omarchy can save shell.json several times in a row; without this, systemd
+# hits its start limit and stops the sync (and the .path watcher) for good.
+StartLimitIntervalSec=0
 
 [Service]
 Type=oneshot
