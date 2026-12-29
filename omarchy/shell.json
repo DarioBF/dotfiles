@@ -4,9 +4,18 @@
     "layout": {
       "center": [
         {
+          "agendaPlacement": "beside",
+          "announceLeadMinutes": 0,
           "format": "HH:mm",
           "formatAlt": "d MMMM 'W'ww yyyy",
-          "id": "omarchy.clock",
+          "id": "tmn73.calendar",
+          "showNextUp": true,
+          "showNowProgress": true,
+          "showQuickAdd": true,
+          "showShortcutLegend": true,
+          "showUpcomingDays": true,
+          "showViewSwitch": true,
+          "showYearProgress": false,
           "verticalFormat": "HH\n—\nmm"
         }
       ],

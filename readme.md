@@ -19,6 +19,7 @@ There are some things I need to clarify:
   omarchy plugin add https://github.com/DarioBF/per-display-workspaces
   omarchy plugin add https://github.com/tymurbogach/omarchy-any-monitor
   omarchy plugin add https://github.com/ecylmz/omarchy-tunnel
+  omarchy plugin add https://github.com/tmn73/omarchy-calendar
   cp ~/.dariobf/omarchy/shell.json ~/.config/omarchy/shell.json
   ```
 
