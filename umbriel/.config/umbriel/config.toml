@@ -70,6 +70,39 @@ mode = "960x640@60"
 position = [3840, 1440]
 scale = 1.0
 
+# Sort order for the six workspaces, so they stay 1..6 in the bar when several
+# share a screen (laptop alone, lid closed, a screen missing). The per-output
+# lists above declare them; this only adds the order.
+[[workspace]]
+name = "1"
+home_output = "eDP-1"
+order = 1
+
+[[workspace]]
+name = "2"
+home_output = "Dell Inc. DELL U2715H GH85D7CN014S"
+order = 2
+
+[[workspace]]
+name = "3"
+home_output = "Dell Inc. DELL U2715H GH85D7CN014S"
+order = 3
+
+[[workspace]]
+name = "4"
+home_output = "Dell Inc. DELL U2715H GH85D74E1U4S"
+order = 4
+
+[[workspace]]
+name = "5"
+home_output = "Dell Inc. DELL U2715H GH85D74E1U4S"
+order = 5
+
+[[workspace]]
+name = "6"
+home_output = "DRS Defense Solutions LLC TYPE-C L56051794302"
+order = 6
+
 # ---------------------------------------------------------------------------
 # Lid: with external screens, park workspace 1 on the main Dell and turn the
 # panel off; on open, turn it on and bring 1 back. Without external screens the
