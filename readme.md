@@ -4,7 +4,23 @@ There are some things I need to clarify:
 
 - I'm currently using [Omarchy](https://omarchy.org/), an Arch Linux based distro by [@dhh](https://x.com/dhh).
 - Each folder is a [GNU Stow](https://www.gnu.org/software/stow/) package, layered on top of Omarchy's defaults. Link one into `$HOME` from this directory:
-  - `stow desktop`: Hyprland settings (monitors, clamshell workspaces, keybindings, input, window rules).
+  - `stow kde`: KDE Plasma 6 (CachyOS, since 2026-12-31). Holds the KWin script `dariobf.workspaces`,
+    which gives every virtual desktop an owner screen the way the old Hyprland clamshell script did
+    (1-3 main Dell, 4-5 secondary Dell, 6 the portable monitor; 1 moves to the laptop panel when its lid
+    is open; a missing screen falls back mini -> secondary -> main -> laptop). It needs Plasma 6.7+ with
+    "Switch desktops independently for each screen" on (`[Windows] PerOutputVirtualDesktops=true` in
+    `~/.config/kwinrc`) and six desktops. Enable it once after stowing, then log out and in:
+
+    ```bash
+    kwriteconfig6 --file kwinrc --group Plugins --key dariobf.workspacesEnabled true
+    ```
+
+    Screens are matched by EDID serial (see the constants at the top of `contents/code/workspaces.js`).
+    Switching the active screen to a desktop it does not own is redirected to the owner, and a window
+    moved to a desktop (Meta+Shift+N) is sent to the owner screen and followed. It logs to the journal
+    as `dariobf.workspaces:`.
+  - `stow desktop`: Hyprland settings from the Omarchy days (monitors, clamshell workspaces, keybindings,
+    input, window rules). Kept as reference; not used on KDE.
   - `stow shell`: my bash aliases and functions.
 - `omarchy/shell.json` is a copy of Omarchy's shell config (`~/.config/omarchy/shell.json`: bar layout, widgets, idle timers). Omarchy replaces that file on every save, which would break a symlink, so the `dotfiles-shell-json` systemd user units (in the `desktop` package) copy it here whenever it changes. Enable them once after `stow desktop`:
 
