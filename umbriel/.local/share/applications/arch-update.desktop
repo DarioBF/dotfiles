@@ -1,0 +1,12 @@
+[Desktop Entry]
+# Overrides /usr/share/applications/arch-update.desktop so the Cachy-Update tray
+# applet (cachy-update, a rebranded arch-update) opens the updater in kitty.
+# GLib launches Terminal=true entries with its own terminal list, which has
+# konsole but not kitty; running kitty explicitly sidesteps that.
+Name=Cachy-Update
+Comment=An interactive update notifier & applier for CachyOS
+Icon=cachy-update-light
+Type=Application
+Terminal=false
+Exec=kitty --title Cachy-Update arch-update
+Categories=Utility
