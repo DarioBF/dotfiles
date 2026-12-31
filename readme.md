@@ -17,8 +17,16 @@ There are some things I need to clarify:
 
     Screens are matched by EDID serial (see the constants at the top of `contents/code/workspaces.js`).
     Switching the active screen to a desktop it does not own is redirected to the owner, and a window
-    moved to a desktop (Meta+Shift+N) is sent to the owner screen and followed. It logs to the journal
-    as `dariobf.workspaces:`.
+    moved to a desktop (Meta+Shift+N) is sent to the owner screen and followed. When a screen goes away
+    (lid closed, dock unplugged) its windows are moved to the screen that now owns their desktop, and
+    that screen shows the desktop so nothing vanishes. Windows are moved by shifting their frame at its
+    current size rather than with `sendClientToScreen()`, because the latter shrinks first and a tiler
+    such as Krohnkite undoes the move while the app is still acknowledging the new size. It logs to the
+    journal as `dariobf.workspaces:`; set `DEBUG = true` at the top of the code for the details.
+
+    Reloading it in a running session (`qdbus6 org.kde.KWin /Scripting unloadScript dariobf.workspaces`
+    then `start`) brings back the cached old copy: KWin keeps the compiled QML. To try a change without
+    logging out, copy `contents/` to a fresh directory and load it with `loadDeclarativeScript`.
   - `stow desktop`: Hyprland settings from the Omarchy days (monitors, clamshell workspaces, keybindings,
     input, window rules). Kept as reference; not used on KDE.
   - `stow shell`: my bash aliases and functions.
