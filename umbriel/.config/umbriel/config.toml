@@ -1,0 +1,141 @@
+# Umbriel (the Noctalia compositor). Minimal port of the Hyprland setup:
+# the same monitors, keyboard, workspace distribution and daily keybinds.
+# Reference: https://docs.noctalia.dev/umbriel/ ; validate with `umbriel config validate`.
+#
+# Workspaces live on one screen each, like the old clamshell.sh table:
+#   1 laptop panel (moved to the main Dell while the lid is closed, see scripts/)
+#   2 3 main Dell (right)   4 5 secondary Dell (left)   6 portable monitor
+# A workspace whose screen is missing starts on another one and goes home when
+# the screen appears; when a screen goes away its workspaces are evacuated.
+
+# Umbriel's packaged defaults (keybinds, Noctalia window and layer rules, hot
+# corner) come first; everything below overrides or adds to them.
+[include]
+files = ["/usr/share/umbriel/config.toml"]
+
+[general]
+autostart = ["noctalia"]
+mod_key = "Super"
+
+[input.keyboard]
+layout = "us"
+variant = "altgr-intl"
+repeat_delay = 600
+
+[input.focus]
+follows_mouse = "sloppy"
+
+[input.touchpad]
+tap = true
+natural_scroll = true
+
+[appearance]
+border_width = 2
+corner_radius = 8
+
+# ---------------------------------------------------------------------------
+# Monitors, matched by "<make> <model> <serial>" as `umbriel outputs` prints
+# them, so dock ports don't matter. Positions are logical pixels.
+
+[output.eDP-1]
+scale = 1.6
+position = [0, 1440]
+workspaces = ["1"]
+layout.mode = "dwindle"
+
+[output."Dell Inc. DELL U2715H GH85D74E1U4S"]
+position = [0, 0]
+scale = 1.0
+workspaces = ["4", "5"]
+layout.mode = "dwindle"
+
+[output."Dell Inc. DELL U2715H GH85D7CN014S"]
+position = [2560, 0]
+scale = 1.0
+focus_at_startup = true
+workspaces = ["2", "3"]
+layout.mode = "dwindle"
+
+[output."DRS Defense Solutions LLC TYPE-C L56051794302"]
+mode = "960x640@60"
+position = [3840, 1440]
+scale = 1.0
+workspaces = ["6"]
+layout.mode = "dwindle"
+
+# The same portable monitor over HDMI reports a bogus identity. A workspace can
+# have only one home, so over HDMI it gets its own dynamic workspaces.
+[output."Invalid Vendor Codename- RTK HDMI 0x01010101"]
+mode = "960x640@60"
+position = [3840, 1440]
+scale = 1.0
+
+# ---------------------------------------------------------------------------
+# Lid: with external screens, park workspace 1 on the main Dell and turn the
+# panel off; on open, turn it on and bring 1 back. Without external screens the
+# scripts leave the panel alone and logind suspends as usual.
+
+[events]
+lid_close = "/home/dariobf/.config/umbriel/scripts/lid-close.sh"
+lid_open = "/home/dariobf/.config/umbriel/scripts/lid-open.sh"
+
+# ---------------------------------------------------------------------------
+# Keybinds. Umbriel's defaults stay unless overridden here; Mod+Q/W/E/R/T/Y
+# replace the defaults on those keys (close, tabs, cycle width, floating,
+# fullscreen) which are rebound below where they were in Hyprland.
+
+[keybinds]
+"Mod+Return" = "spawn kitty"
+"Mod+Shift+Return" = "spawn firefox"
+"Mod+Shift+B" = "spawn firefox"
+"Mod+Shift+Alt+B" = "spawn firefox --private-window"
+"Mod+Space" = "spawn noctalia msg panel-toggle launcher"
+"Mod+K" = "cheatsheet-toggle"
+"Mod+Ctrl+L" = { action = "spawn noctalia msg session lock", repeat = false }
+"Mod+Escape" = { action = "spawn noctalia msg panel-toggle session", repeat = false }
+
+"Mod+Shift+X" = "window-close"
+"Mod+V" = "window-toggle-floating"
+"Mod+Shift+F" = "window-toggle-fullscreen"
+"Mod+Alt+F" = "window-toggle-maximize"
+"Mod+G" = "column-toggle-tabbed"
+"Mod+O" = "overview-toggle"
+
+"Mod+Left" = "window-focus-left"
+"Mod+Right" = "window-focus-right"
+"Mod+Up" = "window-focus-up"
+"Mod+Down" = "window-focus-down"
+"Mod+Shift+Left" = "window-move-left"
+"Mod+Shift+Right" = "window-move-right"
+"Mod+Shift+Up" = "window-move-up"
+"Mod+Shift+Down" = "window-move-down"
+"Mod+Shift+Ctrl+Left" = "window-move-to-output-left"
+"Mod+Shift+Ctrl+Right" = "window-move-to-output-right"
+"Mod+Shift+Ctrl+Up" = "window-move-to-output-up"
+"Mod+Shift+Ctrl+Down" = "window-move-to-output-down"
+"Ctrl+Alt+Tab" = "output-focus-next"
+"Ctrl+Alt+Shift+Tab" = "output-focus-previous"
+"Alt+Tab" = "window-focus-next"
+
+# Workspaces on Q W E R T Y, as in Hyprland; the number row keeps Umbriel's defaults.
+"Mod+Q" = "workspace-switch 1"
+"Mod+W" = "workspace-switch 2"
+"Mod+E" = "workspace-switch 3"
+"Mod+R" = "workspace-switch 4"
+"Mod+T" = "workspace-switch 5"
+"Mod+Y" = "workspace-switch 6"
+"Mod+Shift+Q" = "window-move-to-workspace 1"
+"Mod+Shift+W" = "window-move-to-workspace 2"
+"Mod+Shift+E" = "window-move-to-workspace 3"
+"Mod+Shift+R" = "window-move-to-workspace 4"
+"Mod+Shift+T" = "window-move-to-workspace 5"
+"Mod+Shift+Y" = "window-move-to-workspace 6"
+"Mod+Shift+Alt+Q" = "window-move-to-workspace-silent 1"
+"Mod+Shift+Alt+W" = "window-move-to-workspace-silent 2"
+"Mod+Shift+Alt+E" = "window-move-to-workspace-silent 3"
+"Mod+Shift+Alt+R" = "window-move-to-workspace-silent 4"
+"Mod+Shift+Alt+T" = "window-move-to-workspace-silent 5"
+"Mod+Shift+Alt+Y" = "window-move-to-workspace-silent 6"
+"Mod+Ctrl+Tab" = "workspace-focus-last"
+
+# Media and brightness keys come from the packaged defaults, routed through Noctalia.

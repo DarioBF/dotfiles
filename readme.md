@@ -4,6 +4,22 @@ There are some things I need to clarify:
 
 - I'm currently using [Omarchy](https://omarchy.org/), an Arch Linux based distro by [@dhh](https://x.com/dhh).
 - Each folder is a [GNU Stow](https://www.gnu.org/software/stow/) package, layered on top of Omarchy's defaults. Link one into `$HOME` from this directory:
+  - `stow umbriel`: Umbriel, the Noctalia compositor, tried on CachyOS from 2026-12-31 as a
+    replacement for Hyprland. `~/.config/umbriel/config.toml` ports the monitors (matched by EDID
+    identity), the keyboard, the Q-W-E-R-T-Y workspace keys and the daily bindings, and gives each
+    workspace a home screen: 1 on the laptop panel, 2-3 main Dell, 4-5 secondary Dell, 6 the portable
+    monitor. The lid is handled by `scripts/lid-close.sh` and `lid-open.sh`, run by Umbriel's
+    `[events]`: with external screens they park workspace 1 on the main Dell and turn the panel off,
+    then bring it back. Noctalia starts from `[general] autostart`. Install and pick the session in the
+    login screen:
+
+    ```bash
+    sudo pacman -S --needed umbriel noctalia xdg-desktop-portal-umbriel brightnessctl playerctl
+    umbriel config validate
+    ```
+
+    Inside the session `umbriel outputs` prints the exact monitor identities; fix the `[output."..."]`
+    names if they differ. Docs: https://docs.noctalia.dev/umbriel/
   - `stow kde`: KDE Plasma 6 (CachyOS, since 2026-12-31). Holds the KWin script `dariobf.workspaces`,
     which gives every virtual desktop an owner screen the way the old Hyprland clamshell script did
     (1-3 main Dell, 4-5 secondary Dell, 6 the portable monitor; 1 moves to the laptop panel when its lid
